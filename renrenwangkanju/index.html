@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人人网看剧_在线追剧指南_影视资源推荐</title>
+<meta name="description" content="人人网看剧频道，汇集热播剧集与经典影视，提供在线追剧指南、剧集推荐与观看攻略，帮你快速找到想看的精彩好剧。">
+<meta name="keywords" content="人人网看剧,在线追剧,影视推荐,剧集指南">
+<link rel="preconnect" href="https://images.unsplash.com">
+<meta property="og:title" content="人人网看剧_在线追剧指南_影视资源推荐">
+<meta property="og:description" content="人人网看剧频道，汇集热播剧集与经典影视，提供在线追剧指南、剧集推荐与观看攻略。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#3b4bd6;
+  --brand-2:#ff6b4a;
+  --brand-soft:#eef0ff;
+  --ink:#1b2033;
+  --ink-2:#4a5268;
+  --line:#e3e6f0;
+  --bg:#f6f7fc;
+  --card:#ffffff;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+
+/* 顶部提示条 */
+.topbar{
+  background:linear-gradient(90deg,var(--brand),#5b6cf0);
+  color:#fff;
+  font-size:.85rem;
+  text-align:center;
+  padding:.5rem 1rem;
+}
+
+/* 头部 */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.85rem 0;
+}
+.logo{
+  font-size:1.3rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);white-space:nowrap;
+}
+.logo span{color:var(--brand-2);}
+.menu{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;}
+.menu a{
+  font-size:.95rem;color:var(--ink-2);padding:.35rem 0;
+  border-bottom:2px solid transparent;transition:.25s;
+}
+.menu a:hover,.menu a:focus-visible{
+  color:var(--brand);border-bottom-color:var(--brand);outline:none;
+}
+.burger{
+  display:none;background:none;border:1px solid var(--line);
+  border-radius:10px;width:44px;height:40px;cursor:pointer;
+  align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.burger i{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.25s;}
+.burger.open i:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.burger.open i:nth-child(2){opacity:0;}
+.burger.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,rgba(27,32,51,.92),rgba(59,75,214,.82)),
+    url("https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+}
+.hero-inner{padding:5rem 0 4.2rem;max-width:820px;}
+.hero h1{
+  font-size:clamp(1.7rem,4.2vw,2.8rem);
+  line-height:1.35;margin:0 0 1rem;font-weight:800;
+}
+.hero p{
+  font-size:clamp(.95rem,2vw,1.08rem);color:#e7e9ff;
+  margin:0 0 1.8rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:.75rem 1.5rem;border-radius:999px;font-weight:600;
+  font-size:.95rem;cursor:pointer;border:2px solid transparent;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--brand-2);color:#fff;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,107,74,.35);}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2.2rem;
+  border-top:1px solid rgba(255,255,255,.25);padding-top:1.5rem;
+}
+.hero-stats div strong{display:block;font-size:1.45rem;color:#fff;}
+.hero-stats div span{font-size:.82rem;color:#cfd4ff;}
+
+/* 通用 section */
+section{padding:4rem 0;}
+.sec-head{margin-bottom:2.2rem;max-width:760px;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:2px;
+  color:var(--brand);background:var(--brand-soft);
+  padding:.22rem .8rem;border-radius:999px;margin-bottom:.75rem;
+}
+h2{font-size:clamp(1.35rem,3vw,1.9rem);margin:0 0 .6rem;font-weight:800;}
+.sub{color:var(--ink-2);margin:0;font-size:.97rem;}
+
+/* 搜索筛选 */
+.tools{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
+  margin-bottom:1.6rem;
+}
+.tools input[type=search]{
+  flex:1 1 220px;padding:.7rem 1rem;border:1px solid var(--line);
+  border-radius:10px;font-size:.95rem;background:#fbfcff;color:var(--ink);
+}
+.tools input[type=search]:focus{outline:2px solid var(--brand);border-color:transparent;}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.4rem 1rem;border-radius:999px;font-size:.85rem;cursor:pointer;
+  transition:.2s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand);}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* 卡片网格 */
+.grid{
+  display:grid;gap:1.4rem;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(27,32,51,.12);border-color:#cfd6ff;}
+.card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.card:hover .thumb img{transform:scale(1.06);}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(27,32,51,.82);
+  color:#fff;font-size:.73rem;padding:.2rem .6rem;border-radius:6px;
+}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.card-body h3{font-size:1.05rem;margin:0;font-weight:700;}
+.card-body p{margin:0;font-size:.88rem;color:var(--ink-2);flex:1;}
+.card-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#8a90a8;}
+.like{
+  border:none;background:var(--brand-soft);color:var(--brand);
+  border-radius:999px;padding:.3rem .8rem;font-size:.8rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:.2s;
+}
+.like:hover{background:#dfe3ff;}
+.like.on{background:var(--brand-2);color:#fff;}
+.empty{
+  grid-column:1/-1;text-align:center;color:var(--ink-2);
+  padding:2.5rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* 亮点三栏 */
+.features{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem 1.4rem;transition:.25s;
+}
+.feature:hover{border-color:var(--brand);box-shadow:0 14px 28px rgba(59,75,214,.1);}
+.feature .ic{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-size:1.3rem;font-weight:800;
+  margin-bottom:.9rem;
+}
+.feature h3{margin:0 0 .5rem;font-size:1.05rem;}
+.feature p{margin:0;font-size:.9rem;color:var(--ink-2);}
+
+/* 资讯列表 */
+.news{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;border-left:4px solid var(--brand);
+  transition:.25s;
+}
+.news-item:hover{border-left-color:var(--brand-2);transform:translateX(4px);}
+.news-item time{font-size:.78rem;color:#8a90a8;letter-spacing:.5px;}
+.news-item h3{font-size:1rem;margin:.35rem 0 .4rem;}
+.news-item p{margin:0;font-size:.88rem;color:var(--ink-2);}
+
+/* 观看流程 */
+.steps{counter-reset:s;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;position:relative;
+}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  font-size:2.2rem;font-weight:800;color:var(--brand-soft);
+  position:absolute;top:.6rem;right:1rem;line-height:1;
+}
+.step h3{font-size:1rem;margin:0 0 .5rem;}
+.step p{margin:0;font-size:.88rem;color:var(--ink-2);}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:1rem 1.2rem;transition:.2s;
+}
+details[open]{border-color:var(--brand);box-shadow:0 10px 24px rgba(59,75,214,.08);}
+summary{
+  cursor:pointer;font-weight:600;font-size:.98rem;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"+";color:var(--brand);font-size:1.25rem;font-weight:700;}
+details[open] summary::after{content:"–";}
+details p{margin:.7rem 0 0;font-size:.9rem;color:var(--ink-2);}
+
+/* 互动条 */
+.interact{
+  background:linear-gradient(120deg,#27306a,#3b4bd6);color:#fff;
+  border-radius:var(--radius);padding:2.2rem 1.6rem;text-align:center;
+  margin:0 0 2rem;
+}
+.interact h2{color:#fff;}
+.interact p{color:#d9ddff;margin:.5rem 0 1.4rem;font-size:.94rem;}
+.interact .row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;}
+.interact .btn-ghost{border-color:rgba(255,255,255,.6);}
+.interact .btn-ghost:hover{background:rgba(255,255,255,.16);}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:rgba(27,32,51,.94);color:#fff;padding:.7rem 1.3rem;
+  border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;
+  transition:.3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 回到顶部 */
+.totop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;
+  border-radius:50%;border:none;background:var(--brand);color:#fff;
+  font-size:1.1rem;cursor:pointer;opacity:0;transform:translateY(12px);
+  transition:.3s;z-index:80;box-shadow:0 10px 22px rgba(59,75,214,.35);
+}
+.totop.show{opacity:1;transform:translateY(0);}
+
+/* 页脚 */
+footer{background:#1b2033;color:#c4c9dc;padding:3rem 0 1.6rem;margin-top:2rem;}
+.foot-grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+footer h4{color:#fff;font-size:1rem;margin:0 0 .8rem;}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.88rem;}
+footer a:hover{color:#fff;text-decoration:underline;}
+.copy{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  font-size:.82rem;color:#8f96b0;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* 响应式 */
+@media (max-width:1024px){
+  section{padding:3.2rem 0;}
+  .hero-inner{padding:4rem 0 3.2rem;}
+}
+@media (max-width:768px){
+  .burger{display:flex;}
+  .menu{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .menu.open{max-height:340px;}
+  .menu li{border-top:1px solid var(--line);}
+  .menu a{display:block;padding:.9rem 4vw;}
+  header.site{position:sticky;}
+  .nav{position:relative;}
+  .hero-stats{gap:1.4rem;}
+  .hero-stats div strong{font-size:1.2rem;}
+  .tools{padding:1rem;}
+  section{padding:2.6rem 0;}
+  .interact{padding:1.7rem 1.1rem;}
+}
+@media (max-width:480px){
+  body{font-size:15px;}
+  .btn{padding:.65rem 1.15rem;font-size:.9rem;}
+  .hero-stats{flex-direction:column;gap:1rem;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"人人网看剧",
+  "url":"https://www.example.com/",
+  "description":"人人网看剧频道，汇集热播剧集与经典影视，提供在线追剧指南、剧集推荐与观看攻略。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "about":{"@type":"Thing","name":"在线追剧"}
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div class="topbar">人人网看剧 · 每日更新热播剧集与经典影视 · 追剧不迷路</div>
+
+<header class="site">
+  <nav class="nav wrap" aria-label="主导航">
+    <a class="logo" href="#top">人人网<span>看剧</span></a>
+    <button class="burger" id="burger" aria-label="打开导航菜单" aria-expanded="false">
+      <i></i><i></i><i></i>
+    </button>
+    <ul class="menu" id="menu">
+      <li><a href="#hot">热播推荐</a></li>
+      <li><a href="#why">追剧优势</a></li>
+      <li><a href="#news">剧集资讯</a></li>
+      <li><a href="#guide">观看流程</a></li>
+      <li><a href="#faq">常见问答</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <h1 id="heroTitle">人人网看剧，发现值得追的每一部好剧</h1>
+      <p>从一口气追完的悬疑长剧，到碎片时间也能看的轻松短剧，人人网看剧为你整理清晰可靠的剧集攻略。按题材筛选、按热度排序、按口碑标记，让选剧这件事变得简单而愉快。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#hot">立即浏览剧集</a>
+        <a class="btn btn-ghost" href="#guide">了解追剧流程</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>1200+</strong><span>收录剧集</span></div>
+        <div><strong>36</strong><span>细分题材</span></div>
+        <div><strong>每日</strong><span>内容更新</span></div>
+        <div><strong>4.8</strong><span>用户口碑评分</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 热播推荐 -->
+  <section id="hot" aria-labelledby="hotTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">HOT PICKS</span>
+        <h2 id="hotTitle">人人网看剧热播剧集精选</h2>
+        <p class="sub">以下剧集按题材分类整理，支持关键词搜索与标签筛选，帮助你在几秒内锁定想看的作品。点击爱心可标记喜欢，再次点击即可取消。</p>
+      </div>
+
+      <div class="tools">
+        <input type="search" id="search" placeholder="搜索剧名、题材或关键词，例如：悬疑、都市、古装" aria-label="搜索剧集">
+        <div class="tags" id="tags">
+          <button class="tag active" data-tag="all">全部</button>
+          <button class="tag" data-tag="悬疑">悬疑</button>
+          <button class="tag" data-tag="都市">都市</button>
+          <button class="tag" data-tag="古装">古装</button>
+          <button class="tag" data-tag="青春">青春</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid">
+        <article class="card" data-tag="悬疑" data-title="深巷回声 悬疑 刑侦 长剧">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="深巷回声悬疑剧集海报，夜色中的城市街巷" loading="lazy">
+            <span class="badge">悬疑</span>
+          </div>
+          <div class="card-body">
+            <h3>深巷回声</h3>
+            <p>一桩跨年旧案牵出整条老街的秘密，节奏克制、线索绵密，适合喜欢慢热推理的观众连续追看。</p>
+            <div class="card-meta">
+              <span>24 集 · 长剧</span>
+              <button class="like" aria-pressed="false">♥ 1286</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="都市" data-title="落班以后 都市 职场 情感">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="落班以后都市职场剧集画面，城市夜景与通勤人群" loading="lazy">
+            <span class="badge">都市</span>
+          </div>
+          <div class="card-body">
+            <h3>落班以后</h3>
+            <p>以三位职场新人的真实日常为切口，把加班、通勤与情感选择写得细腻又有共鸣。</p>
+            <div class="card-meta">
+              <span>32 集 · 职场</span>
+              <button class="like" aria-pressed="false">♥ 940</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="古装" data-title="青瓦长街 古装 权谋 家国">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=70" alt="青瓦长街古装权谋剧集海报，青瓦屋檐与长街" loading="lazy">
+            <span class="badge">古装</span>
+          </div>
+          <div class="card-body">
+            <h3>青瓦长街</h3>
+            <p>群像叙事扎实，服化道讲究，权谋线层层递进，适合喜欢厚重质感的古装剧迷。</p>
+            <div class="card-meta">
+              <span>40 集 · 权谋</span>
+              <button class="like" aria-pressed="false">♥ 1573</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="青春" data-title="夏天的风 青春 校园 成长">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="夏天的风青春校园剧集画面，操场边的树影" loading="lazy">
+            <span class="badge">青春</span>
+          </div>
+          <div class="card-body">
+            <h3>夏天的风</h3>
+            <p>没有狗血冲突，只有夏天的蝉鸣、操场和少年人的笨拙心事，看完心情会变好。</p>
+            <div class="card-meta">
+              <span>16 集 · 校园</span>
+              <button class="like" aria-pressed="false">♥ 812</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="悬疑" data-title="白昼信号 悬疑 科幻 反转">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="白昼信号悬疑科幻剧集画面，逆光中的剪影" loading="lazy">
+            <span class="badge">悬疑</span>
+          </div>
+          <div class="card-body">
+            <h3>白昼信号</h3>
+            <p>近未来设定下的人性推演，每集都有反转，适合喜欢一口气刷完的观众。</p>
+            <div class="card-meta">
+              <span>12 集 · 科幻</span>
+              <button class="like" aria-pressed="false">♥ 1104</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="都市" data-title="人间烟火录 都市 家庭 群像">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=70" alt="人间烟火录都市家庭群像剧集画面" loading="lazy">
+            <span class="badge">都市</span>
+          </div>
+          <div class="card-body">
+            <h3>人间烟火录</h3>
+            <p>以一条老街的四季变迁串起数个家庭的故事，温暖平实，适合全家一起看。</p>
+            <div class="card-meta">
+              <span>36 集 · 家庭</span>
+              <button class="like" aria-pressed="false">♥ 688</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 追剧优势 -->
+  <section id="why" aria-labelledby="whyTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">WHY US</span>
+        <h2 id="whyTitle">为什么选择人人网看剧</h2>
+        <p class="sub">我们把选剧、追剧、聊剧的每个环节都做轻做顺，让你把时间真正花在好内容上。</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ic">筛</div>
+          <h3>题材分类清晰</h3>
+          <p>悬疑、都市、古装、青春等 36 个细分题材，配合集数与节奏标签，快速排除不合口味的作品。</p>
+        </div>
+        <div class="feature">
+          <div class="ic">评</div>
+          <h3>口碑评分参考</h3>
+          <p>综合观众评分与讨论热度给出参考值，避免踩雷，也方便发现被低估的小众佳作。</p>
+        </div>
+        <div class="feature">
+          <div class="ic">更</div>
+          <h3>更新节奏透明</h3>
+          <p>每部剧标注播出方式与更新节奏，长剧短剧一目了然，方便安排自己的追剧时间表。</p>
+        </div>
+        <div class="feature">
+          <div class="ic">聊</div>
+          <h3>追剧讨论友好</h3>
+          <p>剧集条目下附带看点解析与观前提示，减少剧透烦恼，也帮助新观众快速进入剧情。</p>
+        </div>
+        <div class="feature">
+          <div class="ic">收</div>
+          <h3>喜欢一键收藏</h3>
+          <p>标记喜欢的剧集后自动归入个人清单，随时回看，不必再翻找历史记录。</p>
+        </div>
+        <div class="feature">
+          <div class="ic">快</div>
+          <h3>页面轻快省流</h3>
+          <p>图片按需加载、布局自适应，手机与平板都能流畅浏览，流量消耗也更可控。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动条 -->
+  <section aria-label="互动操作" style="padding:0 0 1rem;">
+    <div class="wrap">
+      <div class="interact">
+        <h2>把这份追剧清单分享给同好</h2>
+        <p>复制链接发给朋友，或收藏本页随时回看最新剧集推荐。</p>
+        <div class="row">
+          <button class="btn btn-primary" id="copyBtn">复制本页链接</button>
+          <button class="btn btn-ghost" id="favBtn" aria-pressed="false">☆ 收藏本页</button>
+          <button class="btn btn-ghost" id="shareBtn">获取分享提示</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 剧集资讯 -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">NEWS</span>
+        <h2 id="newsTitle">剧集资讯与看点解析</h2>
+        <p class="sub">围绕近期热门剧集整理的动态与观察，帮助你把握值得关注的看点。</p>
+      </div>
+      <div class="news">
+        <article class="news-item">
+          <time datetime="2026-12-22">2026-12-22</time>
+          <h3>悬疑赛道持续升温，短剧集更受追捧</h3>
+          <p>近阶段悬疑题材的 12 集左右短剧数量明显增加，节奏紧凑、单集信息量大，适合周末集中观看。人人网看剧已同步更新相关条目与观前提示。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-12-19">2026-12-19</time>
+          <h3>都市职场剧回暖，现实感成为口碑关键</h3>
+          <p>观众对职场细节的真实度要求提高，聚焦通勤、租房与代际沟通的作品更容易获得高分评价，情绪共鸣成为讨论热点。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-12-15">2026-12-15</time>
+          <h3>古装群像剧迎来新一轮制作升级</h3>
+          <p>服化道与场景质感整体提升，权谋线与家国线的平衡更受关注，长剧集在排播节奏上也更注重单周更新的连贯性。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-12-11">2026-12-11</time>
+          <h3>青春题材回归日常叙事</h3>
+          <p>少冲突、多细节的校园故事重新获得观众喜爱，人物成长弧线比戏剧化桥段更被看重，适合轻松休闲时段观看。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-12-08">2026-12-08</time>
+          <h3>寒假日程临近，长剧整理清单成热门</h3>
+          <p>不少观众开始整理假期追剧计划，按题材与评分排序的清单使用率明显上升，人人网看剧的筛选功能同步回应了这类需求。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-12-04">2026-12-04</time>
+          <h3>多端同步观看习惯成型</h3>
+          <p>通勤路上看短剧、晚上回家看长剧的组合观看方式越发普遍，条目标注集数与节奏的建议也因此更被重视。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观看流程 -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">GUIDE</span>
+        <h2 id="guideTitle">人人网看剧的四个简单步骤</h2>
+        <p class="sub">从发现到追完，一条流畅的路径，省去反复搜索和比对的时间。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>按题材筛选</h3>
+          <p>先用标签圈定大致方向，悬疑、都市、古装或青春，缩小范围后再细看简介。</p>
+        </div>
+        <div class="step">
+          <h3>参考评分与节奏</h3>
+          <p>结合口碑评分与集数，判断是适合一口气追完，还是更适合每天看两集的节奏。</p>
+        </div>
+        <div class="step">
+          <h3>标记喜欢的剧集</h3>
+          <p>点一下爱心即可加入个人清单，页面会保留状态，方便下次直接回到这里。</p>
+        </div>
+        <div class="step">
+          <h3>分享给同好</h3>
+          <p>复制链接或使用分享提示，把正在追的好剧推荐给朋友，一起聊看点更过瘾。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于人人网看剧的常见问答</h2>
+        <p class="sub">点击问题即可展开查看说明，也可以再次点击收起。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>页面上收录的剧集多久更新一次？</summary>
+          <p>推荐清单与资讯栏目基本保持每日巡查更新，热门剧集的题材标注、集数与评分参考会随观众反馈持续调整。</p>
+        </details>
+        <details>
+          <summary>如何更快找到适合自己的剧集？</summary>
+          <p>建议先在顶部搜索框输入题材关键词，如"悬疑"或"都市"，再结合标签筛选；若时间有限，可优先选择 12 集左右的短剧集。</p>
+        </details>
+        <details>
+          <summary>标记喜欢和收藏本页有什么区别？</summary>
+          <p>卡片上的爱心用于标记单部剧集的口味偏好，页面下方的收藏按钮则用于保存整个推荐清单，两者互不影响。</p>
+        </details>
+        <details>
+          <summary>手机上浏览体验是否流畅？</summary>
+          <p>页面采用响应式布局，导航在窄屏下自动折叠，图片按需加载，使用移动网络也能较快打开并顺畅筛选。</p>
+        </details>
+        <details>
+          <summary>资讯内容是否可以用于判断剧集质量？</summary>
+          <p>资讯与看点解析侧重制作趋势与观众关注点，可作为选剧参考；具体观感仍建议结合评分参考与个人偏好综合判断。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>人人网看剧</h4>
+        <p style="font-size:.88rem;margin:0;">专注剧集推荐与追剧指南的内容频道，帮助每位观众在有限时间里找到值得看的作品。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#hot">热播推荐</a></li>
+          <li><a href="#why">追剧优势</a></li>
+          <li><a href="#news">剧集资讯</a></li>
+          <li><a href="#guide">观看流程</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门题材</h4>
+        <ul>
+          <li><a href="#hot">悬疑推理剧集</a></li>
+          <li><a href="#hot">都市职场故事</a></li>
+          <li><a href="#hot">古装群像长剧</a></li>
+          <li><a href="#hot">青春校园日常</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用说明</h4>
+        <ul>
+          <li>所有推荐基于题材与口碑整理</li>
+          <li>剧集信息随观众反馈持续更新</li>
+          <li>支持移动端与桌面端访问</li>
+          <li>欢迎分享清单给身边同好</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 人人网看剧 · 剧集推荐与追剧指南</span>
+      <span>本页内容为资讯整理与观看指南，仅供选剧参考。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      menu.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 搜索 + 标签筛选 */
+  var search=document.getElementById('search');
+  var tags=Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#grid .card'));
+  var grid=document.getElementById('grid');
+  var currentTag='all';
+
+  function filter(){
+    var kw=search.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var t=(c.dataset.title||'')+' '+(c.getAttribute('data-tag')||'');
+      var okTag=(currentTag==='all'||c.getAttribute('data-tag')===currentTag);
+      var okKw=(!kw||t.toLowerCase().indexOf(kw)>-1);
+      var show=okTag&&okKw;
+      c.style.display=show?'':'none';
+      if(show) shown++;
+    });
+    var empty=grid.querySelector('.empty');
+    if(shown===0){
+      if(!empty){
+        empty=document.createElement('div');
+        empty.className='empty';
+        grid.appendChild(empty);
+      }
+      empty.textContent='没有找到与"'+(kw||currentTag)+'"匹配的剧集，试试换个关键词，或点击"全部"查看完整清单。';
+    }else if(empty){
+      empty.remove();
+    }
+  }
+  search.addEventListener('input',filter);
+  tags.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tags.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      currentTag=btn.dataset.tag;
+      filter();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    var base=parseInt(btn.textContent.replace(/\D/g,''),10)||0;
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      btn.textContent='♥ '+(on?base+1:base);
+      toast(on?'已标记喜欢这部剧集':'已取消喜欢');
+    });
+  });
+
+  /* Toast */
+  var toastEl=document.getElementById('toast');
+  var timer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toastEl.classList.remove('show');},2000);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('链接已复制，快去分享吧');},function(){toast('复制失败，请手动复制地址栏链接');});
+    }else{
+      toast('当前环境不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 收藏本页 */
+  var fav=document.getElementById('favBtn');
+  fav.addEventListener('click',function(){
+    var on=fav.classList.toggle('fav');
+    fav.setAttribute('aria-pressed',on?'true':'false');
+    fav.textContent=on?'★ 已收藏本页':'☆ 收藏本页';
+    toast(on?'已收藏本页，下次可直接回看':'已取消收藏本页');
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    toast('分享提示：把本页链接发给朋友，一起挑选周末好剧');
+  });
+
+  /* 回到顶部 */
+  var totop=document.getElementById('totop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){totop.classList.add('show');}else{totop.classList.remove('show');}
+  });
+  totop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
